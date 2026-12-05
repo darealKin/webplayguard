@@ -1,5 +1,7 @@
 # WebPlayGuard
 
+[![Tests](https://github.com/darealKin/webplayguard/actions/workflows/tests.yml/badge.svg)](https://github.com/darealKin/webplayguard/actions/workflows/tests.yml)
+
 A tiny Godot 4 addon that makes your **web (HTML5) export** start and pause the way players expect, on your own page, on itch.io, or inside any game-portal iframe.
 
 Browsers block audio, fullscreen and pointer lock until the player clicks, and Godot's `NOTIFICATION_APPLICATION_FOCUS_*` does not fire when the player switches tabs in a web build. WebPlayGuard handles both with one autoload and a few project settings.
@@ -65,7 +67,7 @@ python3 -m http.server 8000 --directory web-export   # then open http://localhos
 
 ## Limitations
 
-- Tested with **Godot 4.7.2**. The code uses only long-standing 4.x APIs and is meant for 4.4 and newer, but older versions have not been tried.
+- Works with **Godot 4.4 and newer**. The headless tests run on every push against Godot 4.4.1, 4.5.2, 4.6.3 and 4.7.2 (see `.github/workflows/tests.yml`). Versions before 4.4 are not supported.
 - Web exports with **thread support** need cross-origin isolation headers on your host. That is separate from this addon. The default single-threaded export needs no special headers.
 - On web, "unfocused" is detected from the Page Visibility API, window blur/focus events and `document.hasFocus()`. Some portals embed games in ways that change when these fire.
 - The browser only allows fullscreen and pointer lock inside a real click or key press. `fullscreen_on_click` and `capture_mouse_on_click` therefore apply to the overlay click only. With the overlay disabled, mouse capture waits for the player's next click.
