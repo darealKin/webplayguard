@@ -1,0 +1,22 @@
+; Demo / test project for the WebPlayGuard addon (not part of the addon download).
+config_version=5
+
+[application]
+
+config/name="WebPlayGuard Demo"
+run/main_scene="res://demo/demo.tscn"
+config/features=PackedStringArray("4.4", "GL Compatibility")
+config/icon="res://icon.svg"
+
+[autoload]
+
+WebPlayGuard="*res://addons/webplayguard/web_play_guard.gd"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/webplayguard/plugin.cfg")
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"

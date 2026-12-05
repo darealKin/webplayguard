@@ -1,0 +1,12 @@
+# Godot
+.godot/
+*.translation
+.import/
+export.cfg
+export_credentials.cfg
+.mono/
+data_*/
+mono_crash.*.json
+# Local web export output (rebuild with the command in README)
+web-export/
+*.tmp
